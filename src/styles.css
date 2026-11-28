@@ -1,0 +1,64 @@
+:root{
+  --ink:#1b2a41; --ink-soft:#4a5a72; --chalk:#f2f6f5; --panel:#ffffff; --line:#d5dfdd;
+  --present:#2f6f5e; --late:#d9a21b; --absent:#c8412b; --accent:#23507a;
+  --font-head:"Bricolage Grotesque","Segoe UI",system-ui,sans-serif;
+  --font-body:"IBM Plex Sans","Segoe UI",system-ui,sans-serif;
+}
+@media (prefers-color-scheme: dark){
+  :root{--ink:#e8eef2; --ink-soft:#a9b7c4; --chalk:#101a24; --panel:#17232f; --line:#2b3a48; --accent:#7db3e0; --present:#4fae93;}
+}
+*{box-sizing:border-box}
+html,body{height:100%}
+body{margin:0;background:var(--chalk);color:var(--ink);font:400 1rem/1.5 var(--font-body)}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+h1,h2,h3{font-family:var(--font-head);margin:0;line-height:1.15}
+
+/* System banner */
+#banner:empty{display:none}
+.banner{display:flex;gap:.75rem;align-items:center;justify-content:space-between;padding:.5rem 1rem;font-size:.9rem;color:#111}
+.banner--development{background:#f2d279}
+.banner--staging{background:#9cc7ea}
+.banner--offline{background:var(--absent);color:#fff}
+.banner button{background:transparent;border:1px solid currentColor;color:inherit;border-radius:4px;padding:.15rem .6rem;cursor:pointer}
+
+/* Shell */
+.shell{display:grid;grid-template-columns:15rem 1fr;grid-template-rows:auto 1fr;min-height:100vh}
+.navbar{grid-column:1/-1;display:flex;align-items:center;gap:1rem;padding:.75rem 1.25rem;background:var(--panel);border-bottom:1px solid var(--line)}
+.brand{font:800 1.25rem var(--font-head);letter-spacing:-.01em;margin-right:auto}
+.menu-btn{display:none}
+.icon-btn,.btn{font:500 .95rem var(--font-body);border-radius:6px;cursor:pointer}
+.icon-btn{background:none;border:1px solid var(--line);color:var(--ink);padding:.4rem .7rem}
+.btn{background:var(--accent);color:#fff;border:0;padding:.5rem 1rem}
+.avatar{width:2.2rem;height:2.2rem;border-radius:50%;background:var(--ink);color:var(--chalk);display:grid;place-items:center;font-weight:500}
+
+.sidebar{background:var(--panel);border-right:1px solid var(--line);padding:1rem .75rem}
+.sidebar a{display:block;padding:.55rem .75rem;border-radius:6px;color:var(--ink-soft);text-decoration:none}
+.sidebar a:hover{background:var(--chalk)}
+.sidebar a[aria-current="page"]{background:var(--ink);color:var(--chalk)}
+
+.main{padding:1.5rem;max-width:72rem}
+.main h1{font-size:1.9rem;margin-bottom:.25rem}
+.sub{color:var(--ink-soft);margin:0 0 1.5rem}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(18rem,1fr));gap:1rem}
+
+/* Session (task) card + register strip */
+.card{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:1rem;display:flex;flex-direction:column;gap:.75rem}
+.card h3{font-size:1.15rem}
+.meta{color:var(--ink-soft);font-size:.9rem}
+.tag{align-self:flex-start;font-size:.8rem;padding:.1rem .55rem;border-radius:99px;border:1px solid var(--line)}
+.tag--marked{border-color:var(--present);color:var(--present)}
+.tag--open{border-color:var(--late);color:var(--ink)}
+.strip{display:flex;flex-wrap:wrap;gap:3px}
+.cell{width:.7rem;height:1.1rem;border-radius:2px;border:1px solid var(--line)}
+.cell--p{background:var(--present);border-color:var(--present)}
+.cell--l{background:var(--late);border-color:var(--late)}
+.cell--a{background:var(--absent);border-color:var(--absent)}
+.tally{display:flex;gap:1rem;font-size:.9rem}
+
+@media (max-width:860px){
+  .shell{grid-template-columns:1fr}
+  .menu-btn{display:inline-block}
+  .sidebar{position:fixed;inset:0 auto 0 0;width:15rem;z-index:20;transform:translateX(-100%);transition:transform .2s}
+  .sidebar.open{transform:none}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
